@@ -1,0 +1,11 @@
+torch>=2.0.0,<3.0
+torchvision>=0.15.0,<1.0
+fastapi>=0.95
+spacy>=3.5
+numpy>=1.23
+Pillow>=9.0
+matplotlib>=3.5
+opencv-python>=4.6
+scikit-learn>=1.1
+tqdm>=4.64
+scipy>=1.9

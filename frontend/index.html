@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explainable Multimodal AI — Academic Demo</title>
+    <meta name="description" content="An Explainable Multimodal AI Framework for Symptom-Aware Medical Decision Support. Research prototype for IEEE conference demonstration.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for professional typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <h1 class="main-title">An Explainable Multimodal AI Framework for Symptom-Aware Medical Decision Support</h1>
+            <p class="subtitle">Academic Demonstration Interface | Research Prototype</p>
+            <div class="header-divider"></div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="layout-grid">
+            <!-- LEFT CARD: INPUT -->
+            <section class="card input-card">
+                <h2 class="section-title">Input</h2>
+                
+                <div class="form-group">
+                    <label for="symptoms" class="input-label">Symptoms (free-text)</label>
+                    <textarea id="symptoms" placeholder="e.g., fever, cough, chest pain for 2 days" rows="5"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="image" class="input-label">Chest X-ray image (optional)</label>
+                    <div class="file-upload-container">
+                        <input type="file" id="image" accept="image/*" class="file-input">
+                    </div>
+                </div>
+
+                <div id="preview-container" class="preview-container hidden">
+                    <img id="preview" alt="Input X-ray Preview">
+                </div>
+
+                <div class="button-group">
+                    <button id="analyze" class="btn btn-primary">Analyze</button>
+                    <button id="demo" class="btn btn-secondary">Use Demo Data</button>
+                </div>
+
+                <div id="status-message" class="status-message hidden"></div>
+            </section>
+
+            <!-- RIGHT CARD: OUTPUT -->
+            <section class="card output-card">
+                <h2 class="section-title">Output</h2>
+                
+                <div class="output-blocks">
+                    <article class="output-block">
+                        <h3 class="block-title">Image Prediction</h3>
+                        <div class="result-row"><span class="label">Condition:</span> <span id="image_condition" class="value">—</span></div>
+                        <div class="result-row"><span class="label">Confidence:</span> <span id="image_confidence" class="value">—</span></div>
+                        <p id="image_explanation" class="explanation-text">—</p>
+                    </article>
+
+                    <article class="output-block">
+                        <h3 class="block-title">Extracted Symptoms (NLP)</h3>
+                        <p id="extracted" class="tags-container">—</p>
+                        <p id="nlp_explanation" class="explanation-text">—</p>
+                    </article>
+
+                    <article class="output-block highlighted">
+                        <h3 class="block-title">Final Fused Decision</h3>
+                        <div class="result-row"><span class="label">Condition:</span> <span id="condition" class="value dominant">—</span></div>
+                        <div class="result-row"><span class="label">Confidence:</span> <span id="confidence" class="value">—</span></div>
+                        <p id="explanation" class="explanation-text">—</p>
+                    </article>
+                </div>
+
+                <div id="safety" class="safety-box hidden">
+                    <span class="safety-icon">⚠️</span>
+                    <p class="safety-text">For academic demonstration only. Not for clinical use.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- EXPLAINABILITY SECTION -->
+        <section class="explanation-section">
+            <h2 class="section-title centered">Explainability (Grad-CAM)</h2>
+            <div class="gradcam-container">
+                <figure class="gradcam-figure">
+                    <div class="img-wrapper">
+                        <img id="gradcam" src="/gradcam.png" alt="Grad-CAM visualization" class="gradcam-img">
+                        <div id="gradcam-placeholder" class="placeholder-overlay">
+                            <span>Analysis pending or no image provided</span>
+                        </div>
+                    </div>
+                    <figcaption class="gradcam-caption">Model visual explanation highlighting influential regions</figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-divider"></div>
+            <p class="disclaimer">This system is intended for research and educational purposes only. Clinical decisions must be made by qualified medical professionals.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
